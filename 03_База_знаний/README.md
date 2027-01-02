@@ -1,11 +1,15 @@
-# 03. Накопительная база знаний
+# 03. Единая накопительная база знаний
 
-Состав: events.jsonl, technologies.csv, regulations.csv, projects.csv, risks.csv, recommendations.csv, sources.csv, changes.jsonl. UTF-8; CSV с запятой и заголовком; даты ISO 8601; массивы в CSV — JSON-массивы в поле; пустое значение не равно нулю. ID уникальны, стабильны и не переиспользуются. Новые записи добавляются; изменения — только с записью в changes.jsonl. Удаление запрещено: применять WITHDRAWN/RETRACTED с причиной.
+База общая для NTR_BULLETIN («Бюллетень НТР») и RND_CENTER («Центр сопровождения НИОКР»). Реестры не дублируются по задачам: обе задачи используют одни Event_ID, Technology_ID, Regulation_ID, Project_ID, Risk_ID, Recommendation_ID и Source_ID.
 
-ID: EVT-YYYYMMDD-NNNN; TEC-NNNNN; REG-NNNNN; PRJ-NNNNN; RSK-NNNNN; REC-NNNNN; SRC-NNNNN; CHG-YYYYMMDD-NNNN. Нумерацию проверять на коллизии.
+## Реестры
+events.jsonl — события; technologies.csv — технологии и TRL/MRL; regulations.csv — НПА и стандарты; projects.csv — проекты/разработки; risks.csv — риски; recommendations.csv — рекомендации; sources.csv — источники; changes.jsonl — журнал изменений.
 
-Novelty_Status: NEW, UPDATE, REPEAT, CORRECTION, WITHDRAWN. REPEAT — нет новых фактов, новый EVT не создаётся. UPDATE — новое существенное развитие с Related_Event_ID. CORRECTION — исправление с сохранением старого значения. Достоверность: HIGH/MEDIUM/LOW/UNVERIFIED. JSONL — один валидный JSON-объект на строку.
+## Маркировка применимости
+В CSV поле Task_Scope: NTR_BULLETIN, RND_CENTER или BOTH. В JSONL использовать Task_Scope либо Applicable_Tasks (массив). Допустимо BOTH, если данные нужны обеим задачам. Дополнительно Domain/Tags описывают предметную область, а не владельца записи.
 
-## Инициализация
+## Форматы и обновления
+UTF-8; CSV с запятой, первая строка — заголовок; даты ISO 8601; массивы в CSV — JSON-массивы. JSONL — один валидный JSON-объект на строку. ID стабильны и никогда не переиспользуются. Новые факты добавляются; исправления и изменения фиксируются в changes.jsonl. Записи не удаляются — применяются статусы WITHDRAWN/RETRACTED.
 
-Структура базы знаний и стартовые реестры созданы 2027-01-02. Bootstrap commit: `dd7f5f34a069479f97ecb0325ac37d6219963a43`. Стартовые реестры оставлены без искусственных записей; наполнение выполняется только после проверки источников.
+## Граница между задачами
+Бюллетень НТР отвечает за мониторинг научно-технических событий и технологических изменений. ЦС НИОКР отвечает за управленческую/методическую интерпретацию, сопровождение НИОКР, проектов и ГОЗ. Одно событие может быть BOTH, но разные выводы и отчётные артефакты сохраняются отдельно.
