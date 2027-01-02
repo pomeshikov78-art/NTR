@@ -5,3 +5,7 @@
 ID: EVT-YYYYMMDD-NNNN; TEC-NNNNN; REG-NNNNN; PRJ-NNNNN; RSK-NNNNN; REC-NNNNN; SRC-NNNNN; CHG-YYYYMMDD-NNNN. Нумерацию проверять на коллизии.
 
 Novelty_Status: NEW, UPDATE, REPEAT, CORRECTION, WITHDRAWN. REPEAT — нет новых фактов, новый EVT не создаётся. UPDATE — новое существенное развитие с Related_Event_ID. CORRECTION — исправление с сохранением старого значения. Достоверность: HIGH/MEDIUM/LOW/UNVERIFIED. JSONL — один валидный JSON-объект на строку.
+
+## Инициализация
+
+Структура базы знаний и стартовые реестры созданы 2027-01-02. Bootstrap commit: `dd7f5f34a069479f97ecb0325ac37d6219963a43`. Стартовые реестры оставлены без искусственных записей; наполнение выполняется только после проверки источников.
