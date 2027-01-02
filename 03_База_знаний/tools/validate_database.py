@@ -3,7 +3,7 @@
 from pathlib import Path
 import csv, json, sys
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DB = ROOT / "03_База_знаний"
 CSV_FILES = {
  "technologies.csv": "Technology_ID", "regulations.csv": "Regulation_ID",
